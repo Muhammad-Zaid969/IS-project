@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>One-Time Pad Cipher</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    padding: 20px;
+    max-width: 850px;
+    margin: auto;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+header h1 {
+    color: #22c55e;
+    font-size: 34px;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #1e293b;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    padding: 8px 12px;
+}
+
+nav a:hover {
+    color: #22c55e;
+    background: #334155;
+    border-radius: 5px;
+}
+
+/* HOME */
+
+.hero {
+    background: #1e293b;
+    padding: 35px 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 30px;
+    color: white;
+}
+
+.hero h2 span {
+    color: #22c55e;
+}
+
+.hero p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.start-btn {
+    display: inline-block;
+    background: #22c55e;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.start-btn:hover {
+    background: #16a34a;
+}
+
+/* CONTENT BOX */
+
+.box {
+    background: #1e293b;
+    padding: 22px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.box h2,
+.box h3 {
+    color: #22c55e;
+}
+
+.box p {
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+/* INPUT */
+
+label {
+    display: block;
+    margin-top: 15px;
+    color: white;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+    font-size: 15px;
+    background: #f1f5f9;
+    color: #111827;
+}
+
+input:focus {
+    outline: 2px solid #22c55e;
+}
+
+/* BUTTONS */
+
+button {
+    background: #22c55e;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px 3px;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+/* RESULT */
+
+.result-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: #0f172a;
+    border-radius: 7px;
+}
+
+#result {
+    color: #22c55e;
+    word-break: break-all;
+}
+
+/* FOOTER */
+
+footer {
+    background: #1e293b;
+    padding: 30px 20px;
+    border-radius: 10px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+footer h2 {
+    color: #22c55e;
+}
+
+footer p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin: 8px;
+}
+
+footer a:hover {
+    color: #22c55e;
+}
+
+.footer-bottom {
+    border-top: 1px solid #475569;
+    margin-top: 20px;
+    padding-top: 15px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    nav a {
+        margin: 3px;
+        padding: 7px;
+        font-size: 13px;
+    }
+
+    .box {
+        padding: 17px;
+    }
+
+    button {
+        margin: 5px 2px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header id="home">
+
+    <h1>One-Time Pad Cipher</h1>
+
+    <p>The Only Mathematically Unbreakable Cipher</p>
+
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <a href="#home">Home</a>
+
+    <a href="#encrypt">Encrypt</a>
+
+    <a href="#decrypt">Decrypt</a>
+
+    <a href="#algorithm">Algorithm</a>
+
+    <a href="#security">Security</a>
+
+    <a href="#about">About</a>
+
+</nav>
+
+
+<!-- WELCOME -->
+
+<div class="hero">
+
+    <h2>
+        Welcome to
+        <span>One-Time Pad Cipher</span>
+    </h2>
+
+    <p>
+        Explore the world of cryptography and
+        discover how secret messages are protected
+        using the One-Time Pad encryption technique.
+    </p>
+
+    <a href="#encrypt" class="start-btn">
+        Start Encryption
+    </a>
+
+</div>
+
+
+<!-- ENCRYPTION TOOL -->
+
+<div class="box" id="encrypt">
+
+    <h3>Live Tool - Try Karo</h3>
+
+    <label>Plain Text (Sirf A-Z likho)</label>
+
+    <input id="plain" placeholder="HELLO">
+
+    <label>Key</label>
+
+    <input id="key" placeholder="XMCKL">
+
+    <label id="decrypt">Cipher Text (For Decryption)</label>
+
+    <input id="cipher" placeholder="Enter encrypted message">
+
+    <br>
+
+    <button onclick="encrypt()">
+        Encrypt Karo
+    </button>
+
+    <button onclick="decryptMessage()">
+        Decrypt Karo
+    </button>
+
+    <button onclick="randomKey()">
+        Random Key Banao
+    </button>
+
+    <div class="result-box">
+
+        <h3>Result:</h3>
+
+        <h3 id="result"></h3>
+
+    </div>
+
+</div>
+
+
+<!-- ALGORITHM -->
+
+<div class="box" id="algorithm">
+
+    <h2>1. How It Works?</h2>
+
+    <p>
+        Har letter ko number mein convert karte hain.
+        A=0, B=1 ... Z=25.
+    </p>
+
+    <p><b>Encryption Formula:</b></p>
+
+    <p>C = (P + K) mod 26</p>
+
+    <p><b>Decryption Formula:</b></p>
+
+    <p>P = (C - K + 26) mod 26</p>
+
+    <p>
+        Example: H(7) + X(23) = 30 mod 26 = 4 = E
+    </p>
+
+</div>
+
+
+<!-- LIMITATIONS -->
+
+<div class="box" id="security">
+
+    <h2>2. Limitations</h2>
+
+    <p>1. Key plaintext jitni lambi honi chahiye.</p>
+
+    <p>2. Key sirf ek dafa use honi chahiye.</p>
+
+    <p>3. Key completely random honi chahiye.</p>
+
+    <p>4. Key ko securely share karna mushkil hai.</p>
+
+</div>
+
+
+<!-- ATTACKS -->
+
+<div class="box">
+
+    <h2>3. Attacks</h2>
+
+    <p>
+        Properly implemented OTP provides perfect secrecy.
+    </p>
+
+    <p>
+        Key reuse Two-Time Pad Attack ka risk create karta hai.
+    </p>
+
+    <p>
+        Key leakage se message ki confidentiality
+        compromise ho sakti hai.
+    </p>
+
+</div>
+
+
+<!-- COUNTERMEASURES -->
+
+<div class="box">
+
+    <h2>4. Countermeasures</h2>
+
+    <p>1. Har message ke liye new random key.</p>
+
+    <p>2. Key ko sirf ek dafa use karo.</p>
+
+    <p>3. Key ko securely store aur share karo.</p>
+
+    <p>4. Unnecessary key copies delete karo.</p>
+
+</div>
+
+
+<!-- APPLICATIONS -->
+
+<div class="box">
+
+    <h2>5. Real Life Applications</h2>
+
+    <p>
+        One-Time Pad ka historical use diplomatic,
+        military aur intelligence communications mein hua hai.
+    </p>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<div class="box" id="about">
+
+    <h2>About Our Project</h2>
+
+    <p>Project Name: One-Time Pad Cipher</p>
+
+    <p>Subject: Information Security</p>
+
+    <p>Project Type: Web-Based Application</p>
+
+    <p>Technologies: HTML, CSS and JavaScript</p>
+
+    <p>Year: 2026</p>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>One-Time Pad Cipher</h2>
+
+    <p>
+        Exploring the principles of
+        secret communication and cryptography.
+    </p>
+
+    <h3>Quick Links</h3>
+
+    <p>
+        <a href="#home">Home</a>
+
+        <a href="#encrypt">Encryption</a>
+
+        <a href="#algorithm">Algorithm</a>
+
+        <a href="#security">Security</a>
+
+        <a href="#about">About</a>
+    </p>
+
+    <div class="footer-bottom">
+
+        <p>Thank You For Visiting!</p>
+
+        <p>
+            © 2026 One-Time Pad Cipher |
+            Information Security Project
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// Clean Input
+
+function clean(text) {
+
+    return text.toUpperCase().replace(/[^A-Z]/g, "");
+
+}
+
+
+// ENCRYPTION
+
+function encrypt() {
+
+    let plain = clean(
+        document.getElementById("plain").value
+    );
+
+    let key = clean(
+        document.getElementById("key").value
+    );
+
+    if (plain.length === 0) {
+
+        alert("Please enter Plain Text!");
+
+        return;
+    }
+
+    if (key.length !== plain.length) {
+
+        alert("Key length must be equal to Plain Text!");
+
+        return;
+    }
+
+    let result = "";
+
+    for (let i = 0; i < plain.length; i++) {
+
+        let p = plain.charCodeAt(i) - 65;
+
+        let k = key.charCodeAt(i) - 65;
+
+        let c = (p + k) % 26;
+
+        result += String.fromCharCode(c + 65);
+
+    }
+
+    document.getElementById("cipher").value = result;
+
+    document.getElementById("result").innerText = result;
+
+}
+
+
+// DECRYPTION
+
+function decryptMessage() {
+
+    let cipher = clean(
+        document.getElementById("cipher").value
+    );
+
+    let key = clean(
+        document.getElementById("key").value
+    );
+
+    if (cipher.length === 0) {
+
+        alert("Please enter Cipher Text!");
+
+        return;
+    }
+
+    if (key.length !== cipher.length) {
+
+        alert("Key length must be equal to Cipher Text!");
+
+        return;
+    }
+
+    let result = "";
+
+    for (let i = 0; i < cipher.length; i++) {
+
+        let c = cipher.charCodeAt(i) - 65;
+
+        let k = key.charCodeAt(i) - 65;
+
+        let p = (c - k + 26) % 26;
+
+        result += String.fromCharCode(p + 65);
+
+    }
+
+    document.getElementById("result").innerText = result;
+
+    document.getElementById("plain").value = result;
+
+}
+
+
+// RANDOM KEY
+
+function randomKey() {
+
+    let plain = clean(
+        document.getElementById("plain").value
+    );
+
+    if (plain.length === 0) {
+
+        alert("First enter Plain Text!");
+
+        return;
+    }
+
+    let randomValues = new Uint8Array(plain.length);
+
+    crypto.getRandomValues(randomValues);
+
+    let key = "";
+
+    for (let i = 0; i < plain.length; i++) {
+
+        key += String.fromCharCode(
+            65 + (randomValues[i] % 26)
+        );
+
+    }
+
+    document.getElementById("key").value = key;
+
+}
+
+</script>
+
+</body>
+</html>
